@@ -1,4 +1,4 @@
-Following document describes the integration of Vosk<ref>https://alphacephei.com/vosk/</ref> speech recognition in android app. For this purpose, a prototype app<ref name="prototype">https://github.com/tomlud123/speech_recognition_tester</ref> has been created. In addition, a analysis of recognized text in terms of a specific medical use case has been applied.
+Following document describes the integration of Vosk<ref name="vosk">https://alphacephei.com/vosk/</ref> speech recognition in android app. For this purpose, a prototype app<ref name="prototype">https://github.com/tomlud123/speech_recognition_tester</ref> has been created. In addition, a analysis of recognized text in terms of a specific medical use case has been applied.
 
 == Introduction ==
 === Project Description ===
@@ -14,11 +14,11 @@ Speech recognition has numerous applications in various fields such as healthcar
 Speech recognition works by analyzing speech patterns and translating them into text. The technology is based on complex algorithms that use machine learning and artificial intelligence to analyze and recognize speech. There are various speech recognition models, including grammars, dictionaries, and deep learning models.
 
 == Installation ==
-The Vosk website<ref>https://alphacephei.com/vosk/android</ref> states as an option for installing Vosk importing an existing project<ref name="repo" /> into Android Studio and then modifying it.
+The Vosk website<ref>https://alphacephei.com/vosk/android</ref> states as the way for installing Vosk importing an existing demo project<ref name="repo" /> into Android Studio and then modifying it.
 
 === Vosk integration in existing app ===
 
-Make sure you use mavenCentral repository (add following code to top-level build.gradle).
+This chapter explains how to add Vosk function to existing Android project. Firstly, make sure you use mavenCentral repository (add following code to top-level build.gradle).
 
  buildscript {
     repositories {
@@ -49,30 +49,95 @@ If you want to use file recognition, add following to root's AndroidManifest.xml
 
 You need also to grant access on your smartphone.
 
-=== Installation of prototype app ===
-Import the project<ref name="prototype" /> in Android Studio and run. You can also download one of executable releases<ref>https://github.com/tomlud123/speech_recognition_tester/releases</ref>. 
-
 == Usage ==
-* Vosk in general
-=== Prototype app ===
-* Content 
-* Expandability 
+Simplest speech recognition function that prints spoken text in Logcat realize following Activity:
 
-== Speech Recognition Models ==
-=== Overview of Speech Models ===
-=== Types of Speech Models ===
-=== How to Choose the Right Model ===
-=== Examples of Speech Models ===
+ class MainActivity : AppCompatActivity(), RecognitionListener {
+    private var selectedModelName = "model-en-us"
+    private var selectedModel: Model? = null
+    private var speechService: SpeechService? = null
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        initModel()
+        val button = findViewById<Button>(R.id.button)
+        button.setOnClickListener {
+            recognizeMicrophone()
+        }
+    }
+    private fun initModel() {
+        StorageService.unpack(this, selectedModelName, "model",
+            { model: Model ->
+                selectedModel = model
+                Log.d("SR", "Ready")
+            }
+        ) { exception: IOException ->
+            Log.d("SR", "Init model failed")
+        }
+    }
+    private fun recognizeMicrophone() {
+        if (speechService != null) {
+            Log.d("SR", "state_done")
+            speechService!!.stop()
+            speechService = null
+        } else {
+            Log.d("SR", "state_mic")
+            try {
+                val rec = Recognizer(selectedModel, 16000.0f)
+                speechService = SpeechService(rec, 16000.0f)
+                speechService!!.startListening(this)
+            } catch (e: IOException) {
+                Log.d("SR", "error mic")
+            }
+        }
+    }
+    override fun onPartialResult(hypothesis: String?) {
+        //do nothing
+    }
+    override fun onResult(hypothesis: String?) {
+        val text = hypothesis!!.substring(hypothesis.indexOf("text") + 7, hypothesis.indexOf("}") - 1)
+        Log.d("SR", text)
+    }
+    override fun onFinalResult(hypothesis: String?) {
+        //do nothing
+    }
+    override fun onError(exception: Exception?) {
+        //do nothing
+    }
+    override fun onTimeout() {
+        //do nothing
+    }
+ }
+
+Take a look on my prototype and Vosk documentation<ref name="vosk" /> to see better usage examples.
+
+== Prototype app ==
+This chapter describes the prototype<ref name="prototype" /> made by me.
+=== Installation ===
+Import the project<ref name="prototype" /> in Android Studio and run. You can also download one of executable releases<ref>https://github.com/tomlud123/speech_recognition_tester/releases</ref> and run directly from smartphone. 
+
+=== Usage and modification ===
+The prototype app is prepared to test different speech recognition technologies. The app is forked from the official Vosk demo<ref name="repo" />. FIt can test different Vosk models, google SR is now implemented yet. The main upgrade made after the fork is a spinner that contains many speech recognition models and allows to choose one from a list.
+
+All the models can be found and replaced in root's "models" folder of the project. Which models should be compiled needs to be defined in build.gradle (:models). Some models can be heavy like 200 MB, so probably you will need to generate a .hprof file in the project. Also, you need to update model names in "MODELS"-Array in VoskActivity. 
+
+== Vosk Speech Recognition Models ==
+Descriptions and files to download are available here: <ref>https://alphacephei.com/vosk/models</ref>
 
 == Analysis of recognized text ==
-* Expandability 
-* Grammars
+In order to effectively analyze a recognized text, it is necessary to convert the text into a structured format, such as JSON or XML. This will allow for easy processing and extraction of specific information, such as keywords or sentiment analysis. One way to convert the recognized text into a JSON model is to use a natural language processing (NLP) library, such as RASA, NLTK or spaCy, in Python. These libraries provide methods for tokenization, lemmatization, and part-of-speech tagging, which can then be used to extract keywords and other meaningful information from the text. Important requirement can be expandability of grammars.
+
 === Frameworks ===
+Rasa is an open-source framework for building conversational AI applications, such as chatbots or voice assistants. It provides a range of tools and components for building conversational interfaces, including a conversational model, a dialogue management component, and integrations with various messaging platforms. Rasa is built using machine learning algorithms, including deep learning, and allows for the creation of highly-customizable and context-aware conversational systems. One of the key benefits of using Rasa is its flexibility, as it allows for the creation of conversational systems that can be trained on custom data and tailored to meet the specific needs of an organization. 
+
+Another popular framework for NLP is the Natural Language Toolkit (NLTK), which provides a range of tools for tokenizing, stemming, and tagging text in Python. Another popular framework is spaCy, which provides similar functionality in a more streamlined and efficient manner. These frameworks are particularly useful for prototyping NLP applications and for exploring the underlying concepts of NLP, such as the use of linguistic rules and statistical models.
+
+While NLP frameworks can be very powerful, they can also be complex and difficult to understand for those without a background in computational linguistics or machine learning. In these cases, a simpler approach may be to use if statements and basic string manipulation operations to extract the desired information from the text. For example, to extract keywords from a piece of text, one could write a function that splits the text into words, removes stop words (such as "and" or "the"), and returns the remaining words sorted by frequency.
+
+In Java, known libraries available for NLP are Stanford NLP library and the OpenNLP library. These libraries provide similar functionality to the Python frameworks discussed above but are less popular in Google Scholar in 2022.
 
 == Conclusion ==
-=== Summary ===
-=== Future Works ===
-=== Final Thoughts ===
+In conclusion, this document provides a comprehensive guide for integrating Vosk speech recognition technology in Android applications. The integration process is well-explained and includes instructions for adding speech recognition models and necessary permissions to the app. The app serves as a prototype for users to test and compare different speech recognition models.
 
 == References ==
 <references />
