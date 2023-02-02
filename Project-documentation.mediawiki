@@ -1,4 +1,4 @@
-Following document describes the integration of speech recognition in android app using Vosk library.
+Following document describes the integration of Vosk speech recognition in android app.
 
 == Introduction ==
 === Project Description ===
@@ -6,11 +6,10 @@ Following document describes the integration of speech recognition in android ap
 === Overview of Speech Recognition ===
 == Installation ==
 === Installation of this App ===
-=== Installation of Speech Recognition in Other Apps ===
+=== Installation of Speech Recognition in other Apps ===
 
-== Usage ==
-=== Usage of this App ===
-=== Usage of Speech Recognition in Other Apps ===
+== Usage of Vosk ==
+=== Content of this App ===
 
 == Speech Recognition Models ==
 === Overview of Speech Models ===
