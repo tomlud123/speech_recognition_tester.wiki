@@ -13,9 +13,12 @@ Speech recognition has numerous applications in various fields such as healthcar
 
 Speech recognition works by analyzing speech patterns and translating them into text. The technology is based on complex algorithms that use machine learning and artificial intelligence to analyze and recognize speech. There are various speech recognition models, including grammars, dictionaries, and deep learning models.
 
-
 == Installation ==
-=== Integration of Vosk in existing apps ===
+The Vosk website<ref>https://alphacephei.com/vosk/android</ref> states as an option for installing Vosk importing an existing project<ref name="repo" /> and then modifying it. However, it's not clear how to add speech recognition functionality to an existing android application. The next section describes this process.
+
+=== Integration of Vosk in existing app ===
+
+
 === Installation of demo app ===
 
 == Usage ==
