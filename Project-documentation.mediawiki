@@ -16,8 +16,8 @@ Speech recognition works by analyzing speech patterns and translating them into 
 
 
 == Installation ==
-=== Installation of this app ===
 === Integration of Vosk in existing apps ===
+=== Installation of this app ===
 
 == Usage ==
 * Vosk in general
