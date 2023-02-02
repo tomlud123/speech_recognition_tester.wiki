@@ -18,6 +18,11 @@ Following document describes the integration of speech recognition in android ap
 === How to Choose the Right Model ===
 === Examples of Speech Models ===
 
+== Analysis of recognized text ==
+* Expandability 
+* Grammars
+=== Frameworks ===
+
 == Conclusion ==
 === Summary ===
 === Future Works ===
