@@ -1,4 +1,4 @@
-Following document describes the integration of Vosk<ref>https://alphacephei.com/vosk/</ref> speech recognition in android app.
+Following document describes the integration of Vosk<ref>https://alphacephei.com/vosk/</ref> speech recognition in android app. In addition, the analysis of recognized text in terms of a specific use case has been described.
 
 == Introduction ==
 === Project Description ===
@@ -7,6 +7,13 @@ This project is an android app that serves as a demonstration of various speech 
 Key feature of this app is the ease of changing speech recognition models. The app provides a simple and intuitive interface for switching between different models from a list. This list is hardcoded, the modification is explained in a later chapter. The text generated with the speech recognition will be used within the app to create a specific JSON output according to specific medical guidelines.
 
 === Overview of Speech Recognition ===
+Speech recognition or automatic speech recognition (ASR) is a technology that enables the conversion of spoken words into text. The technology has been around for several decades and has seen significant improvements in accuracy and speed in recent years.
+
+Speech recognition has numerous applications in various fields such as healthcare, education, entertainment, and customer service, among others. In healthcare, it is used to transcribe doctors’ notes and medical records, while in education, it is used to improve accessibility for students with disabilities. In entertainment, it is used in voice-controlled games and virtual assistants, and in customer service, it is used to provide voice-enabled services to customers.
+
+Speech recognition works by analyzing speech patterns and translating them into text. The technology is based on complex algorithms that use machine learning and artificial intelligence to analyze and recognize speech. There are various speech recognition models, including grammars, dictionaries, and deep learning models.
+
+
 
 == Installation ==
 === Installation of this app ===
