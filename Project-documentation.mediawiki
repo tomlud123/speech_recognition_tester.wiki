@@ -122,7 +122,7 @@ The prototype app is prepared to test different speech recognition technologies.
 All the models can be found and replaced in root's "models" folder of the project. Which models should be compiled needs to be defined in build.gradle (:models). Some models can be heavy like 200 MB, so probably you will need to generate a .hprof file in the project. Also, you need to update model names in "MODELS"-Array in VoskActivity. 
 
 == Vosk Speech Recognition Models ==
-Descriptions and files to download are available here: <ref>https://alphacephei.com/vosk/models</ref>
+Descriptions and files to download are available here: <ref>https://alphacephei.com/vosk/models</ref>. The models differ mainly in size, language, error rate, speed, licence.
 
 == Analysis of recognized text ==
 In order to effectively analyze a recognized text, it is necessary to convert the text into a structured format, such as JSON or XML. This will allow for easy processing and extraction of specific information, such as keywords or sentiment analysis. One way to convert the recognized text into a JSON model is to use a natural language processing (NLP) library, such as RASA, NLTK or spaCy, in Python. These libraries provide methods for tokenization, lemmatization, and part-of-speech tagging, which can then be used to extract keywords and other meaningful information from the text. Important requirement can be expandability of grammars.
