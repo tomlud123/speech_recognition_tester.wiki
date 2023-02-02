@@ -18,27 +18,36 @@ The Vosk website<ref>https://alphacephei.com/vosk/android</ref> states as an opt
 
 === Vosk integration in existing app ===
 
-Make sure you use mavenCentral repository and add the dependencies.
+Make sure you use mavenCentral repository (add following code to top-level build.gradle).
 
- repositories {
-    mavenCentral()
+ buildscript {
+    repositories {
+        mavenCentral()
+    }
  }
 
+Add following dependency. You can paste to build.gradle (:app).
  dependencies {
     implementation group: 'com.alphacephei', name: 'vosk-android', version: '0.3.32+'
  }
 
-==== Speech models integration (NOT TESTED) ====
+==== Speech models integration ====
 
-Prepare models and add as a module to your app. As models you can take one of the following folders: <ref>https://github.com/alphacep/vosk-android-demo/tree/master/models</ref> or <ref>https://github.com/tomlud123/speech_recognition_tester/tree/master/models</ref>. To add the models module to your app you can use "Project Structure" view in android studio (crtl+alt+lshift+s) -> Modules -> + -> Import -> select the "models" folder. Then add following to the build.gradle (:app):
+Prepare models and add as a module to your app. You can take for example one of the following folders with models: <ref>https://github.com/alphacep/vosk-android-demo/tree/master/models</ref> or <ref>https://github.com/tomlud123/speech_recognition_tester/tree/master/models</ref>. To add the models as a module to your app you can use "Project Structure" view in android studio (ctrl+alt+lshift+s) -> Modules -> + -> Import -> select the "models" folder. Then add following to the build.gradle (:app):
 
     implementation 'net.java.dev.jna:jna:5.8.0@aar'
     implementation project(':models')
 
 In settings.gradle in root you need to have:
- include ':models', ':app'
+    include ':models', ':app'
 
-TODO: what then
+If you want to use microphone speech recognition, add following to root's AndroidManifest.xml:
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+If you want to use file recognition, add following to root's AndroidManifest.xml:
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+You need also to grant access on your smartphone. After that you can use Vosk in your Activity.
 
 === Installation of demo app ===
 
