@@ -42,6 +42,7 @@ TODO: what then
 
 === Installation of demo app ===
 
+==== Configuration ====
 == Usage ==
 * Vosk in general
 === Demo app ===
