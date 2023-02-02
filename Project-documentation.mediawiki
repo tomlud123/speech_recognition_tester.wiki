@@ -36,8 +36,6 @@ Key feature of this app is the ease of changing speech recognition models. The a
 
 == References ==
 <references />
-=== Research papers ===
-=== Documentation and tutorials ===
 
 
 
