@@ -112,7 +112,7 @@ Simplest speech recognition function that prints spoken text in Logcat realize f
 Take a look on my prototype and Vosk documentation<ref name="vosk" /> to see better usage examples.
 
 == Prototype app ==
-This chapter describes the prototype<ref name="prototype" /> made by me.
+This chapter describes the prototype<ref name="prototype" /> attached to this documentation.
 === Installation ===
 Import the project<ref name="prototype" /> in Android Studio and run. You can also download one of executable releases<ref>https://github.com/tomlud123/speech_recognition_tester/releases</ref> and run directly from smartphone. 
 
