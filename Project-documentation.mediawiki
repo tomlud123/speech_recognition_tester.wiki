@@ -17,11 +17,11 @@ Speech recognition works by analyzing speech patterns and translating them into 
 
 == Installation ==
 === Integration of Vosk in existing apps ===
-=== Installation of this app ===
+=== Installation of demo app ===
 
 == Usage ==
 * Vosk in general
-=== This App ===
+=== Demo app ===
 * Content 
 * Expandability 
 
