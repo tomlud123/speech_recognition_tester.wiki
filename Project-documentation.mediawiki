@@ -1,4 +1,4 @@
-Following document describes the integration of Vosk speech recognition in android app.
+Following document describes the integration of Vosk<ref>https://alphacephei.com/vosk/</ref> speech recognition in android app.
 
 == Introduction ==
 === Project Description ===
@@ -35,6 +35,7 @@ Key feature of this app is the ease of changing speech recognition models. The a
 === Final Thoughts ===
 
 == References ==
+<references />
 === Research papers ===
 === Documentation and tutorials ===
 
