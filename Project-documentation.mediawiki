@@ -2,11 +2,11 @@ Following document describes the integration of Vosk speech recognition in andro
 
 == Introduction ==
 === Project Description ===
-
 === Overview of Speech Recognition ===
+
 == Installation ==
-=== Installation of this App ===
-=== Installation of Speech Recognition in other Apps ===
+=== Installation of this app ===
+=== Integration of Vosk in existing apps ===
 
 == Usage of Vosk ==
 === Content of this App ===
