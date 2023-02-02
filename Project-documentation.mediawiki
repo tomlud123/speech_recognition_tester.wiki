@@ -1,4 +1,4 @@
-Following document describes the integration of Vosk<ref>https://alphacephei.com/vosk/</ref> speech recognition in android app. For this purpose, a demo app has been created. In addition, a analysis of recognized text in terms of a specific medical use case has been applied.
+Following document describes the integration of Vosk<ref>https://alphacephei.com/vosk/</ref> speech recognition in android app. For this purpose, a demo app<ref>https://github.com/tomlud123/speech_recognition_tester</ref> has been created. In addition, a analysis of recognized text in terms of a specific medical use case has been applied.
 
 == Introduction ==
 === Project Description ===
