@@ -1,8 +1,8 @@
-Following document describes the integration of Vosk<ref>https://alphacephei.com/vosk/</ref> speech recognition in android app. For this purpose, a demo app<ref>https://github.com/tomlud123/speech_recognition_tester</ref> has been created. In addition, a analysis of recognized text in terms of a specific medical use case has been applied.
+Following document describes the integration of Vosk<ref>https://alphacephei.com/vosk/</ref> speech recognition in android app. For this purpose, a prototype app<ref name="prototype">https://github.com/tomlud123/speech_recognition_tester</ref> has been created. In addition, a analysis of recognized text in terms of a specific medical use case has been applied.
 
 == Introduction ==
 === Project Description ===
-This project is an android app that serves as a demonstration of various speech recognition models. The app is forked from the official vosk demo<ref name="repo">https://github.com/alphacep/vosk-android-demo</ref> and modified so that users can test and compare the effectiveness of selected speech recognition technologies. 
+This project is an android app that serves as a prototype for various speech recognition models. The app is forked from the official vosk demo<ref name="repo">https://github.com/alphacep/vosk-android-demo</ref> and modified so that users can test and compare the effectiveness of selected speech recognition technologies. 
 
 Key feature of this app is the ease of changing speech recognition models. The app provides a simple and intuitive interface for switching between different models from a list. This list is hardcoded, the modification is explained in a later chapter. The text generated with the speech recognition will be used within the app to create a specific JSON output according to specific medical guidelines.
 
@@ -47,14 +47,14 @@ If you want to use microphone speech recognition, add following to root's Androi
 If you want to use file recognition, add following to root's AndroidManifest.xml:
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
-You need also to grant access on your smartphone. After that you can use Vosk in your Activity.
+You need also to grant access on your smartphone.
 
-=== Installation of demo app ===
+=== Installation of prototype app ===
+Import the project<ref name="prototype" /> in Android Studio and run. You can also download one of executable releases<ref>https://github.com/tomlud123/speech_recognition_tester/releases</ref>. 
 
-==== Configuration ====
 == Usage ==
 * Vosk in general
-=== Demo app ===
+=== Prototype app ===
 * Content 
 * Expandability 
 
