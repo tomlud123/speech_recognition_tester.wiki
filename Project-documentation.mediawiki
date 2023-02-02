@@ -8,8 +8,11 @@ Following document describes the integration of Vosk speech recognition in andro
 === Installation of this app ===
 === Integration of Vosk in existing apps ===
 
-== Usage of Vosk ==
-=== Content of this App ===
+== Usage ==
+* Vosk in general
+=== This App ===
+* Content 
+* Expandability 
 
 == Speech Recognition Models ==
 === Overview of Speech Models ===
