@@ -31,6 +31,14 @@ Add following dependency. You can paste to build.gradle (:app).
     implementation group: 'com.alphacephei', name: 'vosk-android', version: '0.3.32+'
  }
 
+If you want to use microphone speech recognition, add following to root's AndroidManifest.xml:
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+If you want to use file speech recognition, add following to root's AndroidManifest.xml:
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+You need also to grant access on your smartphone.
+
 ==== Speech models integration ====
 
 Prepare models and add as a module to your app. You can take for example one of the following folders with models: <ref>https://github.com/alphacep/vosk-android-demo/tree/master/models</ref> or <ref>https://github.com/tomlud123/speech_recognition_tester/tree/master/models</ref>. To add the models as a module to your app you can use "Project Structure" view in android studio (ctrl+alt+lshift+s) -> Modules -> + -> Import -> select the "models" folder. Then add following to the build.gradle (:app):
@@ -40,14 +48,6 @@ Prepare models and add as a module to your app. You can take for example one of 
 
 In settings.gradle in root you need to have:
     include ':models', ':app'
-
-If you want to use microphone speech recognition, add following to root's AndroidManifest.xml:
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-
-If you want to use file speech recognition, add following to root's AndroidManifest.xml:
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-
-You need also to grant access on your smartphone.
 
 == Usage ==
 Simplest speech recognition function that prints spoken text in Logcat realize following Activity:
