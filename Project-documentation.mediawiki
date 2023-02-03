@@ -39,7 +39,7 @@ You will need also to grant access on your smartphone.
 
 ==== Speech models integration ====
 
-Prepare models and add as a module to your app. You can take for example one of the following folders with models: <ref>https://github.com/alphacep/vosk-android-demo/tree/master/models</ref> or <ref>https://github.com/tomlud123/speech_recognition_tester/tree/master/models</ref>. To add the models as a module to your app you can use "Project Structure" view in android studio (ctrl+alt+lshift+s) -> Modules -> + -> Import -> select the "models" folder. Then add following to the build.gradle (:app):
+Prepare models and add as a module to your app. You can copy for example one of the following folders with models: <ref>https://github.com/alphacep/vosk-android-demo/tree/master/models</ref> or <ref>https://github.com/tomlud123/speech_recognition_tester/tree/master/models</ref>. To add the models as a module to your app you can use "Project Structure" view in android studio (ctrl+alt+lshift+s) -> Modules -> + -> Import -> select the "models" folder. Then add following to the build.gradle (:app):
 
     implementation 'net.java.dev.jna:jna:5.8.0@aar'
     implementation project(':models')
