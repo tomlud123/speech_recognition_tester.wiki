@@ -37,7 +37,7 @@ If you want to use microphone speech recognition, add following to root's Androi
 If you want to use file speech recognition, add following to root's AndroidManifest.xml:
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
-You need also to grant access on your smartphone.
+You will need also to grant access on your smartphone.
 
 ==== Speech models integration ====
 
