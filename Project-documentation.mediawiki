@@ -1,10 +1,10 @@
-Following document describes the integration of Vosk<ref name="vosk">https://alphacephei.com/vosk/</ref> speech recognition in android app. For this purpose, a prototype app<ref name="prototype">https://github.com/tomlud123/speech_recognition_tester</ref> has been created. In addition, a analysis of recognized text in terms of a specific medical use case has been applied.
+Following document describes the integration of Vosk<ref name="vosk">https://alphacephei.com/vosk/</ref> speech recognition in android smartphone app. For this purpose, a prototype app<ref name="prototype">https://github.com/tomlud123/speech_recognition_tester</ref> has been created. In addition, a analysis of recognized text in terms of a specific medical use case has been applied.
 
 == Introduction ==
 === Project Description ===
-This project is an android app that serves as a prototype for various speech recognition models. The app is forked from the official vosk demo<ref name="repo">https://github.com/alphacep/vosk-android-demo</ref> and modified so that users can test and compare the effectiveness of selected speech recognition technologies. 
+This university project contains an android app that serves as a prototype for various speech recognition models. The app is forked from the official vosk demo<ref name="repo">https://github.com/alphacep/vosk-android-demo</ref> and modified so that users can test and compare the effectiveness of selected speech recognition technologies. 
 
-Key feature of this app is the ease of changing speech recognition models. The app provides a simple and intuitive interface for switching between different models from a list. This list is hardcoded, the modification is explained in a later chapter. The text generated with the speech recognition will be used within the app to create a specific JSON output according to specific medical guidelines.
+Key feature of this app is the ease of changing speech recognition models. The app provides a simple and intuitive interface for switching between different models from a list. The modification is explained in a next chapters. The text recognized from speech will be analysed within the app to create a specific JSON output according to specific medical guidelines.
 
 === Overview of Speech Recognition ===
 Speech recognition or automatic speech recognition (ASR) is a technology that enables the conversion of spoken words into text. The technology has been around for several decades and has seen significant improvements in accuracy and speed in recent years.
