@@ -44,7 +44,7 @@ In settings.gradle in root you need to have:
 If you want to use microphone speech recognition, add following to root's AndroidManifest.xml:
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
-If you want to use file recognition, add following to root's AndroidManifest.xml:
+If you want to use file speech recognition, add following to root's AndroidManifest.xml:
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
 You need also to grant access on your smartphone.
