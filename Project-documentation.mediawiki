@@ -1,6 +1,6 @@
-Following document describes the integration of Vosk<ref name="vosk">https://alphacephei.com/vosk/</ref> speech recognition in android smartphone app. For this purpose, as part of a university project a prototype app<ref name="prototype">https://github.com/tomlud123/speech_recognition_tester</ref> has been created.
+'''Updated project doku is to find on internal TUD repo'''
 
-TODO: Why Vosk. Alternativen beschreiben
+Following document describes the integration of Vosk<ref name="vosk">https://alphacephei.com/vosk/</ref> speech recognition in android smartphone app. For this purpose, as part of a university project a prototype app<ref name="prototype">https://github.com/tomlud123/speech_recognition_tester</ref> has been created.
 
 == Introduction ==
 === Project Description ===
