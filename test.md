@@ -163,6 +163,13 @@ realize following Activity:
 Take a look on my prototype and Vosk documentation[^8] to see better
 usage examples.
 
+## Vosk Speech Recognition Models
+
+Descriptions and files to download are available here: [^13]. The models
+differ mainly in size, language, error rate, speed, licence.
+
+It seems that there is also a model adaptation possible: https://github.com/alphacep/vosk-android-demo/issues/199
+
 ## Prototype app
 
 This chapter describes the prototype[^9] attached to this documentation.
@@ -185,13 +192,6 @@ project. Which models should be compiled needs to be defined in
 build.gradle (:models). Some models can be heavy like 200 MB, so you can
 need to generate a .hprof file in the project. Also, you need to update
 model names in "MODELS"-Array in VoskActivity.
-
-## Vosk Speech Recognition Models
-
-Descriptions and files to download are available here: [^13]. The models
-differ mainly in size, language, error rate, speed, licence.
-
-It seems that there is also a model adaptation possible: https://github.com/alphacep/vosk-android-demo/issues/199
 
 ## Analysis of recognized text
 
